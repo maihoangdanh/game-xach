@@ -15,7 +15,7 @@ npm run web
 
 Mở `http://127.0.0.1:5173/?demo=1` để kiểm tra giao diện với dữ liệu mẫu. Để chơi thật ở máy mới, chuẩn bị PostgreSQL riêng và sao chép `.env.example` thành `.env` cục bộ. Điền `DATABASE_URL`, giữ `APP_ORIGIN=http://127.0.0.1:5173` nếu dùng Vite theo mặc định, rồi chạy `npm run db:migrate` và `npm run server` ở terminal riêng. Nếu DB mới chưa có Admin, tạo bằng `npm run admin:create` theo [README server](apps/server/README.md).
 
-Git mang theo mã nguồn, lockfile, migrations, cấu hình mẫu, kiểm thử và hướng dẫn. Dữ liệu tài khoản, ván, lịch sử quyết toán và số dư nằm trong PostgreSQL. Muốn mang dữ liệu đang chơi sang máy mới, sao lưu và chuyển bản dump qua kênh riêng, restore vào DB dành riêng rồi trỏ `DATABASE_URL` của máy mới vào đó. Xác minh migrations và kiểm tra số dư, số kỳ, lịch sử trước khi tiếp tục. [Quy trình sao lưu và khôi phục](docs/16-operations.md)
+Git mang theo mã nguồn, lockfile, migrations, cấu hình mẫu, kiểm thử và hướng dẫn. Dữ liệu tài khoản, ván, lịch sử quyết toán và số dư nằm trong PostgreSQL. Muốn mang dữ liệu đang chơi sang máy mới, sao lưu và chuyển bản dump qua kênh riêng, restore vào DB dành riêng rồi trỏ `DATABASE_URL` của máy mới vào đó. Xác minh migrations và kiểm tra số dư, số kỳ, lịch sử trước khi tiếp tục. [Cách chuyển dữ liệu sau khi clone](docs/18-postgres-transfer.md)
 
 `.gitattributes` giữ nguyên byte của các migration khi checkout. Database đã áp dụng migration lưu checksum của file. Nếu báo `MIGRATION_CHANGED`, đối chiếu bản mã đã dùng để tạo backup với bản clone trước khi cho ứng dụng ghi dữ liệu.
 
@@ -91,12 +91,20 @@ Test tích hợp tự tạo PostgreSQL riêng. Trên Windows, nếu sandbox ngă
 
 Rà soát Graphify còn ghi một điểm tách riêng. Login/logout chờ cập nhật realtime sau khi giao dịch phiên đã commit, nên lỗi phát outbox có thể ảnh hưởng phản hồi HTTP. Mới xác định qua mã nguồn, chưa xác minh bằng thử nghiệm gây lỗi ở đúng luồng login/logout. [Phân tích dự án](docs/13-graphify-project-analysis.md)
 
-## 7. Bàn giao sau mỗi lượt làm việc
+## 7. Quy trình kết thúc mỗi lượt có thay đổi
 
-1. Ghi mục tiêu đã xong, phần đang dở, file/migration liên quan và quyết định ảnh hưởng luật hoặc dữ liệu.
-2. Ghi đúng lệnh kiểm tra đã chạy, kết quả quan sát được và các môi trường còn cần thử. Cập nhật kế hoạch và tài liệu liên quan theo tiến độ thực tế.
-3. Sau khi sửa mã hoặc schema, làm mới Graphify theo `AGENTS.md`. Lệnh mặc định cập nhật mã nguồn. Khi cần cập nhật qua tài liệu đã đổi, chạy phân tích ngữ nghĩa lại theo hướng dẫn Graphify.
-4. Ghi một việc cụ thể có thể làm ngay ở lượt tiếp theo, kèm đường dẫn và tiêu chí nghiệm thu. Cập nhật dòng trạng thái trong file này nếu đã sang giai đoạn mới.
+1. Chạy kiểm tra phù hợp với phần vừa sửa. Sau khi sửa mã hoặc schema, cập nhật Graphify theo `AGENTS.md`. Ghi kết quả quan sát được, các bước còn chờ và giới hạn đã biết.
+2. Cập nhật mục **Lần bàn giao gần nhất** trong file này cùng với phần công việc. Ghi việc đã xong, file hoặc migration liên quan, kiểm tra đã chạy và việc cụ thể cần làm tiếp. Cập nhật trạng thái giai đoạn nếu đã sang mốc mới.
+3. Dùng `git status` và `git diff` để kiểm tra phạm vi, rồi stage đúng file của lượt đó. Giữ `.env`, bản dump, dữ liệu kiểm thử, cache, build output và chỉnh sửa ngoài phạm vi ở ngoài commit. Kiểm tra lại bằng `git diff --cached --check` và `git diff --cached --name-only`.
+4. Commit cả thay đổi dự án và `HANDOFF.md`, rồi push thường tới `origin/main` của [maihoangdanh/game-xach](https://github.com/maihoangdanh/game-xach). Nếu remote có commit mới, đồng bộ sau khi đọc thay đổi để giữ lịch sử chung.
+5. Đối chiếu `git rev-parse HEAD` với `git ls-remote origin refs/heads/main`. Báo mã commit và kết quả push. Nếu push bị chặn, giữ commit ở local và ghi rõ lỗi để lượt sau tiếp tục.
+
+### Lần bàn giao gần nhất
+
+- Thêm [hướng dẫn chuyển PostgreSQL](docs/18-postgres-transfer.md) và Git ignore cho thư mục backup, file dump. Máy làm việc hiện chỉ từng chạy PostgreSQL tạm cho test, chưa có cấu hình DB chơi thật và chưa tạo bản dump dữ liệu thật.
+- Ghi quy trình cập nhật bàn giao, commit và push vào `AGENTS.md` và file này để áp dụng cho các lượt sau.
+- Phạm vi lượt này là tài liệu và cấu hình Git. Kiểm tra liên kết, diff đã stage và quy tắc bỏ qua file sao lưu. Mốc test ứng dụng vẫn theo [biên bản nghiệm thu](docs/17-phase-7-review.md).
+- Bước tiếp theo khi có môi trường đích là thiết lập PostgreSQL và nghiệm thu staging theo [hướng dẫn vận hành](docs/16-operations.md).
 
 Mẫu giao việc cho AI mới:
 

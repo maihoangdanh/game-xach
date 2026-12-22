@@ -6,6 +6,8 @@ coverage/
 .test-data/
 .tools/
 graphify-out/
+backups/
+*.dump
 *.tsbuildinfo
 .env
 .env.*
