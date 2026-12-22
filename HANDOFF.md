@@ -1,6 +1,6 @@
 # Bàn giao dự án Xì Dách
 
-File này là điểm vào cho AI hoặc lập trình viên tiếp quản. Đọc cùng `AGENTS.md`, rồi làm theo yêu cầu mới nhất của chủ dự án. Đã nghiệm thu cục bộ. Việc tiếp theo khi có máy chủ và tên miền là mở staging và chạy các bước xác minh trong [hướng dẫn vận hành](docs/16-operations.md).
+File này là điểm vào cho AI hoặc lập trình viên tiếp quản. Đọc cùng `AGENTS.md`, rồi làm theo yêu cầu mới nhất của chủ dự án. Đã nghiệm thu cục bộ. [Lộ trình phát hành 7A–7E](docs/19-release-roadmap.md) chia việc từ khởi tạo PostgreSQL chơi thật tới nghiệm thu 8 người trên staging và mở bàn chính.
 
 ## Mang dự án sang máy khác
 
@@ -101,11 +101,10 @@ Rà soát Graphify còn ghi một điểm tách riêng. Login/logout chờ cập
 
 ### Lần bàn giao gần nhất
 
-- Thêm [hướng dẫn chuyển PostgreSQL](docs/18-postgres-transfer.md) và Git ignore cho thư mục backup, file dump. Máy làm việc hiện chỉ từng chạy PostgreSQL tạm cho test, chưa có cấu hình DB chơi thật và chưa tạo bản dump dữ liệu thật.
-- Ghi quy trình cập nhật bàn giao, commit và push vào `AGENTS.md` và file này để áp dụng cho các lượt sau.
-- Phạm vi lượt này là tài liệu và cấu hình Git. Kiểm tra liên kết, diff đã stage và quy tắc bỏ qua file sao lưu. Mốc test ứng dụng vẫn theo [biên bản nghiệm thu](docs/17-phase-7-review.md).
-- Bước tiếp theo khi có môi trường đích là thiết lập PostgreSQL và nghiệm thu staging theo [hướng dẫn vận hành](docs/16-operations.md).
+- Đã lập [lộ trình 7A–7E](docs/19-release-roadmap.md), gồm từng đầu việc, điều kiện hoàn thành và cách phân biệt mốc chạy máy cá nhân, staging và phát hành cho nhóm.
+- Lượt này cập nhật tài liệu. Kiểm tra liên kết nội bộ và diff Git. Mốc test ứng dụng theo [biên bản nghiệm thu](docs/17-phase-7-review.md).
+- Bắt đầu từ 7A với PostgreSQL dùng lâu dài. Máy làm việc mới từng chạy PostgreSQL tạm cho test. [Hướng dẫn chuyển PostgreSQL](docs/18-postgres-transfer.md)
 
 Mẫu giao việc cho AI mới:
 
-> Đọc `AGENTS.md` và `HANDOFF.md`, kiểm tra workspace và đối chiếu tài liệu với mã. Tiếp tục nghiệm thu giai đoạn 7 theo `docs/07-implementation-plan.md`. Ghi kết quả kiểm thử thực tế và phần còn lại vào bàn giao.
+> Đọc `AGENTS.md` và `HANDOFF.md`, kiểm tra workspace và đối chiếu tài liệu với mã. Chọn chặng còn dở trong `docs/19-release-roadmap.md`. Ghi kết quả thực tế và phần còn lại vào bàn giao.
