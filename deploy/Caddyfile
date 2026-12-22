@@ -1,0 +1,14 @@
+{$XI_DACH_DOMAIN} {
+	encode zstd gzip
+	header X-Content-Type-Options nosniff
+
+	@backend path /api /api/* /socket.io /socket.io/*
+	handle @backend {
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	handle {
+		root * /srv/xi-dach/web
+		file_server
+	}
+}

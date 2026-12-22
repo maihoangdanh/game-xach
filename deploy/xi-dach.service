@@ -1,0 +1,23 @@
+[Unit]
+Description=Xi Dach API and Socket.IO
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=xi-dach
+Group=xi-dach
+WorkingDirectory=/opt/xi-dach/current
+EnvironmentFile=/etc/xi-dach/server.env
+ExecStart=/usr/bin/node apps/server/dist/cli.js serve
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=35s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

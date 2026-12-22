@@ -1,0 +1,10 @@
+{
+  "name": "@xi-dach/game-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./node": { "types": "./dist/random.node.d.ts", "import": "./dist/random.node.js" }
+  }
+}

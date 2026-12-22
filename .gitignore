@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.vitest/
+.npm-cache/
+.test-data/
+.tools/
+graphify-out/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

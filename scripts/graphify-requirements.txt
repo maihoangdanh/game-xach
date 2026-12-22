@@ -1,0 +1,2 @@
+# Official package: https://github.com/Graphify-Labs/graphify
+graphifyy[sql]==0.9.132

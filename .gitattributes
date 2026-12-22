@@ -1,0 +1,3 @@
+* text=auto
+# Migration checksums cover raw bytes. Preserve them across operating systems.
+apps/server/migrations/*.sql -text
