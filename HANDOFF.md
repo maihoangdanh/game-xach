@@ -2,6 +2,12 @@
 
 File này là điểm vào cho AI hoặc lập trình viên tiếp quản. Đọc cùng `AGENTS.md`, rồi làm theo yêu cầu mới nhất của chủ dự án. Đã nghiệm thu cục bộ. [Lộ trình phát hành 7A–7E](docs/19-release-roadmap.md) chia việc từ khởi tạo PostgreSQL chơi thật tới nghiệm thu 8 người trên staging và mở bàn chính.
 
+## Mockup bàn chơi trên điện thoại
+
+Mở [bản thử bàn 8 người và chat](docs/mobile-table.html) trực tiếp bằng trình duyệt. Trang HTML độc lập dùng bài và tên mẫu cố định để duyệt thiết kế. Nút Chat bàn mở hội thoại từ cạnh dưới, hiển thị trạng thái lượt và giữ bài khi quay lại. Tin nhắn chỉ tồn tại trong trang tới khi tải lại.
+
+Đã kiểm tra bằng Chromium ở 320×568, 390×844 và 430×932: đủ ghế, không tràn ngang, bốc bài, dằn, quắc, chơi lại, gửi tin và về bàn. Tiếp theo là duyệt bố cục trên điện thoại thật, gồm lúc mở bàn phím. Nếu chọn mẫu này cho game thật, tích hợp vào React và bổ sung giao thức chat theo tài khoản cho Socket.IO.
+
 ## Mang dự án sang máy khác
 
 Cần Git, Node.js 24 trở lên và npm. Clone từ [repo GitHub](https://github.com/maihoangdanh/game-xach) bằng tài khoản có quyền đọc repo.

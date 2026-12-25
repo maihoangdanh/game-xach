@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xì Dách · Bàn chơi thử</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.4 system-ui,sans-serif;color:#fff7dd;background:#0a1919;color-scheme:dark}
+body{margin:0}
+main{max-width:480px;margin:auto;min-height:100dvh;background:#102a29;display:flex;flex-direction:column;box-shadow:0 0 80px #0005}
+header,.hand-title,.dialog-title,footer,.composer,.seat,.controls{display:flex;align-items:center;gap:10px}
+header{padding:16px 18px;border-bottom:1px solid #36534e}
+h1,h2,p{margin:0}
+h1,h2{font:600 23px/1.15 Georgia,serif}
+.brand{color:#ffc36c;font-size:28px}
+.minor,small{font-size:13px;color:#bfcec4}
+button,input{font:inherit}
+button{min-height:46px;border:1px solid #54726b;border-radius:14px;background:#193b37;color:inherit;font-weight:650;padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #efc781;outline-offset:2px}
+.chat-button{margin-left:auto}
+.felt{position:relative;isolation:isolate;background:radial-gradient(ellipse at center,#2b6656,#183e38 75%);margin:12px 10px 0;padding:22px 12px;border-radius:90px 90px 58px 58px;border:1px solid #4b7261;flex:1;display:grid;align-content:space-around;gap:22px}
+.felt:before{content:"";position:absolute;z-index:-1;inset:6px;border:1px solid #83a38350;border-radius:inherit;pointer-events:none}
+.dealer{text-align:center}
+.dealer b{display:block;font-size:15px}
+.backs{display:inline-flex;margin:5px 0}
+.back{width:25px;height:34px;border:2px solid #ebd4a1;border-radius:4px;background:repeating-linear-gradient(45deg,#8d4438 0 3px,#a55443 3px 5px);transform:rotate(-9deg)}
+.back+.back{margin-left:-9px;transform:rotate(9deg)}
+.seats{display:grid;grid-template-columns:1fr 1fr;gap:13px 12px}
+.seat:nth-child(even){flex-direction:row-reverse;text-align:right}
+.avatar{display:grid;place-items:center;flex:none;width:32px;height:32px;border:1px solid #d0d5bd70;border-radius:50%;background:#435b62;color:#fff0ce;font:600 17px Georgia}
+.seat:nth-child(3n) .avatar{background:#754f40}
+.seat strong,.seat small{display:block}.seat strong{font-size:14px}
+.hand{padding:16px 20px 10px}
+.hand-title{justify-content:space-between}
+.points{background:#28473d;border-radius:20px;padding:4px 11px;color:#f9d293;font-weight:700}
+.cards{display:flex;justify-content:center;padding:14px 0 8px;min-height:100px}
+.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:58px;height:80px;padding:4px 8px;border-radius:8px;background:#fff4d9;color:#202e2a;font:bold 24px/1.05 Georgia;box-shadow:0 4px 8px #0004;transform:rotate(-5deg)}
+.card+.card{margin-left:-5px;transform:rotate(5deg)}
+.card i{align-self:flex-end;font:28px Georgia}.red{color:#a33c37}
+footer{position:sticky;bottom:0;background:#102a29;padding:6px 18px max(12px,env(safe-area-inset-bottom));display:block}
+.status{font-size:14px;color:#f8dda9;margin-bottom:8px}
+.controls button{flex:1}.primary{background:#ffd088;border-color:#ffd088;color:#312616}
+button:disabled{opacity:.5;cursor:default}
+dialog{margin:auto auto 0;width:min(100%,480px);max-width:100%;max-height:80dvh;padding:0;border:1px solid #567169;border-radius:24px 24px 0 0;background:#193530;color:#fff6db}
+dialog::backdrop{background:#03131170}
+.sheet{padding:16px 16px max(16px,env(safe-area-inset-bottom))}
+.dialog-title{justify-content:space-between}.messages{height:clamp(100px,26dvh,260px);overflow:auto;margin:10px 0;padding:0 4px}
+.messages p{margin:8px 0;font-size:15px;overflow-wrap:anywhere}.messages b{color:#f8d391}
+.composer input{width:0;flex:1;min-height:46px;padding:8px 12px;background:#102823;color:inherit;border:1px solid #688075;border-radius:12px}
+</style>
+<main>
+ <header><span class="brand" aria-hidden="true">♠</span><div><h1>Xì Dách</h1><span class="minor">Ván 04 · 8/8 ghế · Chơi thử</span></div><button class="chat-button" id="openChat">Chat bàn</button></header>
+ <section class="felt" aria-label="Nhà cái và sáu nhà con khác">
+  <div class="dealer"><small>NHÀ CÁI</small><b>Minh</b><span class="backs" aria-label="Hai lá úp"><i class="back"></i><i class="back"></i></span></div>
+  <div class="seats" id="seats"></div>
+ </section>
+ <section class="hand"><div class="hand-title"><div><h2>Bài của bạn</h2><small>Cược 5 xu</small></div><span id="points" class="points">16 điểm</span></div><div class="cards" id="cards" aria-label="Bài trên tay"></div></section>
+ <footer><p id="status" class="status" role="status"></p><div class="controls"><button id="stand">Dằn</button><button class="primary" id="hit">Bốc bài</button><button id="reset" hidden>Chơi thử lại</button></div></footer>
+</main>
+<dialog id="chat" aria-labelledby="chatTitle"><div class="sheet">
+ <div class="dialog-title"><div><h2 id="chatTitle">Chat bàn</h2><small>Tin nhắn thử trên máy này</small></div><button id="closeChat" autofocus>Về bàn</button></div>
+ <p class="status" id="chatStatus"></p>
+ <div class="messages" role="log" aria-label="Tin nhắn bàn" id="messages"></div>
+ <form class="composer" id="composer"><input aria-label="Tin nhắn" id="message" placeholder="Nhắn với bàn…" maxlength="300" autocomplete="off"><button class="primary">Gửi</button></form>
+</div></dialog>
+<script>
+const byId = id => document.getElementById(id);
+const others = ['Linh','Huy','An','Trâm','Nam','Vy'];
+for (const [index,name] of others.entries()) {
+  const seat = document.createElement('div');
+  seat.className = 'seat';
+  seat.innerHTML = '<span class="avatar">'+name[0]+'</span><div><strong>'+name+'</strong><small>'+(index < 2 ? 'Đã dằn' : 'Chờ lượt')+'</small></div>';
+  byId('seats').append(seat);
+}
+const hand = [['9','♥',9],['7','♣',7],['3','♦',3],['5','♠',5]];
+let count, finished;
+function render(status) {
+  const cards = hand.slice(0,count);
+  byId('points').textContent = cards.reduce((sum,card)=>sum+card[2],0)+' điểm';
+  byId('cards').replaceChildren();
+  for (const [rank,suit] of cards) {
+    const face = document.createElement('span');
+    face.className = 'card'+('♥♦'.includes(suit) ? ' red' : '');
+    face.innerHTML = rank+'<i>'+suit+'</i>';
+    byId('cards').append(face);
+  }
+  byId('status').textContent = byId('chatStatus').textContent = status;
+  byId('hit').hidden = byId('stand').hidden = finished;
+  byId('reset').hidden = !finished;
+}
+function start() {
+  count = 2;
+  finished = false;
+  render('Tới lượt bạn · Bốc thêm hoặc dằn');
+}
+byId('reset').onclick = start;
+byId('hit').onclick = () => {
+  count++;
+  finished = count === hand.length;
+  render(finished ? 'Bạn quắc · Kết thúc lượt thử' : 'Tới lượt bạn · Bốc thêm hoặc dằn');
+};
+byId('stand').onclick = () => { finished = true; render('Bạn đã dằn · Kết thúc lượt thử'); };
+const chat = byId('chat');
+byId('openChat').onclick = () => chat.showModal();
+byId('closeChat').onclick = () => chat.close();
+function addMessage(name,body) {
+  const line = document.createElement('p');
+  const sender = document.createElement('b');
+  sender.textContent = name+' · ';
+  line.append(sender,document.createTextNode(body));
+  byId('messages').append(line);
+  byId('messages').scrollTop = byId('messages').scrollHeight;
+}
+addMessage('Linh','Mọi người thấy bài rõ chưa?');
+addMessage('Minh','Rõ rồi, tới lượt bạn đó.');
+byId('composer').onsubmit = event => {
+  event.preventDefault();
+  const input = byId('message');
+  if (!input.value.trim()) return;
+  addMessage('Bạn',input.value.trim());
+  input.value = '';
+  input.focus();
+};
+start();
+</script>
+</html>
